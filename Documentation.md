@@ -1434,7 +1434,7 @@ Video URL:        https://source/metadata_example.mp4
 
 ## Usage
 
-Basic way to use this is `python metareader MODE file.json [optional arguments]`.
+Basic way to use this is `python -m metareader MODE [optional arguments] -- core_metadata.json`.
 
 ### The modes, select one
 
@@ -1446,39 +1446,78 @@ Basic way to use this is `python metareader MODE file.json [optional arguments]`
 
 ### The optional arguments
 * List detections:
+    * `--output-file FILE`
     * `--output-format FORMAT` (or `-f`)
-    * `--detection-types TYPE[,TYPE2[,...]]` (or `-t`)
+    * `--detection-types TYPE [TYPE2 ...]` (or `-t`)
     * `--detection-label LABEL` (or `-l`)
     * `--detection-persons PERSON[,...]` (or `-p`)
-    * `--detection-concept-id ID[,...]` (or `-i`)
+    * `--detection-valossa-cid ID` (or `-i`)
+    * `--detection-external-concept-id ONTOLOGY ID`
     * `--min-confidence FLOAT` (FLOAT=[0..1])
+    * `--sort-by METHOD`
+    * `--extra-header HEADER [HEADER2 ...]`
     * `--n-most-prominent-detections-per-type N` (or (`-n`)
 * List detections by second:
+    * `--output-file FILE`
     * `--output-format FORMAT` (or `-f`)
-    * `--detection-types TYPE[,TYPE2[,...]]` (or `-t`)
+    * `--detection-types TYPE [TYPE2 ...]` (or `-t`)
+    * `--category CATEGORY [CATEGORY2 ...]` (or `-c`)
     * `--detection-label LABEL` (or `-l`)
     * `--detection-persons PERSON[,...]` (or `-p`)
-    * `--detection-concept-id ID[,...]` (or `-i`)
+    * `--detection-valossa-cid ID` (or `-i`)
+    * `--detection-external-concept-id ONTOLOGY ID`
     * `--min-confidence FLOAT` (FLOAT=[0..1])
     * `--start-second N`
     * `--length-seconds N`
     * `--end-second N`
     * `--short`
+    * `--sentiment`
+    * `--extra-header HEADER [HEADER2 ...]`
+* List categories:
+    * `--output-file FILE`
+    * `--output-format FORMAT` (or `-f`)
+    * `--detection-types TYPE [TYPE2 ...]` (or `-t`)
+    * `--category CATEGORY [CATEGORY2 ...]` (or `-c`)
+    * `--min-confidence FLOAT` (FLOAT=[0..1])
+    * `--start-second N`
+    * `--length-seconds N`
+    * `--end-second N`
+    * `--n-most-longest N` or (`-n`)
+* List occurrences:
+    * `--output-file FILE`
+    * `--output-format FORMAT` (or `-f`)
+    * `--detection-types TYPE [TYPE2 ...]` (or `-t`)
+    * `--category CATEGORY [CATEGORY2 ...]` (or `-c`)
+    * `--detection-label LABEL` (or `-l`)
+    * `--detection-persons PERSON[,...]` (or `-p`)
+    * `--detection-valossa-cid ID` (or `-i`)
+    * `--detection-external-concept-id ONTOLOGY ID`
+    * `--min-confidence FLOAT` (FLOAT=[0..1])
+    * `--start-second N`
+    * `--length-seconds N`
+    * `--end-second N`
+    * `--sort-by METHOD`
+    * `--extra-header HEADER [HEADER2 ...]`
 * Summary:
+    * `--output-file FILE`
     * `--output-format FORMAT` (or `-f`)
     * `--detection-type TYPE` (or `-t`)
-    * `--min-confidence FLOAT` (FLOAT=[0..1])
+    * `--category CATEGORY [CATEGORY2 ...]` (or `-c`)
     * `--n-most-prominent-detections-per-type N` (or `-n`)
     * `--separate-face-identities`
     * `--skip-unknown-faces`
-* Plot
+    * `--emotion`
+* Plot, `--bar-summary`
     * `--n-most-prominent-detections-per-type N` (or `-n`) **Required**
     * `--detection-type` (or `-t`) **Required**
+    * `--output-file FILE`
     * `--output-format FORMAT` (or `-f`)
-    * `--output-file`
-    * `--bar-summary` *Default*
+    * `--min-confidence FLOAT` (FLOAT=[0..1])
+    * `--image-size`
     * `--separate-face-identities`
     * `--skip-unknown-faces`
+    * `--simple`
+    * `--show-title`
 
 Available types are listed at [Valossa Core API Documentation](https://portal.valossa.com/portal/apidocs#detectiontypes).
 
